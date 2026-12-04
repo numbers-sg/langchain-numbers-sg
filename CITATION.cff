@@ -8,7 +8,7 @@ authors:
     given-names: Jeremiah
     orcid: "https://orcid.org/0009-0009-2025-7691"
     affiliation: Numbers.sg
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-04
 license: MIT
 repository-code: "https://github.com/numbers-sg/langchain-numbers-sg"

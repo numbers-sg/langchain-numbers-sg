@@ -47,7 +47,12 @@ jobs:
           import langchain
           from langchain.agents import create_agent
           from langchain_numbers_sg import NumbersSGToolkit
-          agent = create_agent("anthropic:claude-sonnet-5-5", tools=NumbersSGToolkit().get_tools())
+          # The same call as the guide's "Add it to an agent" step, word for word.
+          agent = create_agent(
+              "anthropic:claude-sonnet-5-5",
+              tools=NumbersSGToolkit().get_tools(),
+              system_prompt="Answer Singapore money questions with the tools. Give each figure's date and source, and link the page.",
+          )
           print("langchain", langchain.__version__, "-> agent built:", type(agent).__name__)
           PY
       - name: The guide's no-model example prints a sourced figure

@@ -25,6 +25,8 @@ print(NumbersSGGetValue().invoke({
 }))
 ```
 
+What it printed on 4 Dec 2026 (the figures follow LTA’s latest round):
+
 ```text
 COE bidding results, every round since 2010: quota_premium_sgd = S$130,100, as of 2026-11.
 Meaning: The quota premium: what every successful bidder in the category pays.
@@ -41,7 +43,11 @@ Credit: Source: Land Transport Authority, via data.gov.sg and Department of Stat
 from langchain.agents import create_agent
 from langchain_numbers_sg import NumbersSGToolkit
 
-agent = create_agent("anthropic:claude-sonnet-5-5", tools=NumbersSGToolkit().get_tools())
+agent = create_agent(
+    "anthropic:claude-sonnet-5-5",
+    tools=NumbersSGToolkit().get_tools(),
+    system_prompt="Answer Singapore money questions with the tools. Give each figure's date and source, and link the page.",
+)
 agent.invoke({"messages": [{"role": "user", "content":
     "I earn S$6,000 a month and I'm 30. What reaches my bank, and how does that compare with the latest 6-month T-bill yield on a year's savings?"}]})
 ```

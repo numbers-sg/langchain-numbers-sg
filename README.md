@@ -46,7 +46,7 @@ agent.invoke({"messages": [{"role": "user", "content":
     "I earn S$6,000 a month and I'm 30. What reaches my bank, and how does that compare with the latest 6-month T-bill yield on a year's savings?"}]})
 ```
 
-Any chat model that supports tool calling works. `create_agent` needs LangChain 1.0+ (Python 3.10+); the tools themselves run on Python 3.9+.
+Any chat model that supports tool calling works. Python 3.10 or later; `create_agent` needs LangChain 1.0+.
 
 ## The tools
 

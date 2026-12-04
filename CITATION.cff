@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "langchain-numbers-sg: LangChain tools for Singapore's money numbers"
+abstract: "LangChain tools for Singapore rates, prices and money rules from Numbers.sg (SORA, T-bills, Savings Bonds, COE, CPF, income tax, stamp duty, inflation, SGD exchange rates), each answer with its official source and when it was last read."
+authors:
+  - family-names: Say
+    given-names: Jeremiah
+    orcid: "https://orcid.org/0009-0009-2025-7691"
+    affiliation: Numbers.sg
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/numbers-sg/langchain-numbers-sg"
+url: "https://numbers.sg/developers/langchain/"
+keywords:
+  - LangChain
+  - Singapore
+  - open data
+  - SORA
+  - CPF
+  - COE

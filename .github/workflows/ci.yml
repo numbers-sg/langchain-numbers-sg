@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule:
+    # Weekly. Two things break this package without anyone touching it: a
+    # langchain-core release changing the tool interface, and the Numbers.sg
+    # service changing a calculator's inputs. Both are upstream and silent.
+    - cron: "47 7 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e ".[test]"
+      # No secret is configured on purpose: the service is keyless, so a green
+      # run proves the advertised no-key path works for a stranger.
+      - name: LangChain conformance + behaviour suite
+        run: pytest -q
+
+  guide-example:
+    name: The guide's agent example builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      # The agent example on numbers.sg/developers/langchain/ must import and build
+      # with current LangChain. No model is called (dummy key), so this costs nothing.
+      - run: pip install -e . langchain langchain-anthropic
+      - name: create_agent with the toolkit
+        env: { ANTHROPIC_API_KEY: "sk-ant-not-used" }
+        run: |
+          python - <<'PY'
+          import langchain
+          from langchain.agents import create_agent
+          from langchain_numbers_sg import NumbersSGToolkit
+          agent = create_agent("anthropic:claude-sonnet-5-5", tools=NumbersSGToolkit().get_tools())
+          print("langchain", langchain.__version__, "-> agent built:", type(agent).__name__)
+          PY
+      - name: The guide's no-model example prints a sourced figure
+        run: python examples/quickstart.py | tee /dev/stderr | grep -q "Source last read"
+
+  latest:
+    name: Against the latest langchain-core
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -e ".[test]"
+          pip install --upgrade langchain-core langchain-tests
+          python -c "import langchain_core; print('langchain-core', langchain_core.__version__)"
+      - run: pytest -q

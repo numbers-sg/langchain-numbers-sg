@@ -8,6 +8,7 @@ Every answer says **where the figure came from** (MAS, LTA, CPF Board, IRAS, Sin
 
 [![CI](https://github.com/numbers-sg/langchain-numbers-sg/actions/workflows/ci.yml/badge.svg)](https://github.com/numbers-sg/langchain-numbers-sg/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/langchain-numbers-sg)](https://pypi.org/project/langchain-numbers-sg/)
+[![Listed in LangChain docs](https://img.shields.io/badge/LangChain-integrations%20directory-1C3C3C)](https://docs.langchain.com/oss/python/integrations/tools)
 
 ## Install
 
@@ -77,6 +78,13 @@ The calculators run the same engines as the calculators on numbers.sg, which are
 - **Reuse:** data marked `open` is CC BY 4.0, free to republish with the credit line. `facts-only` series can be quoted; check the publisher's terms before republishing a whole series. See https://numbers.sg/data/licence/.
 - **One endpoint:** the tools call `https://numbers.sg/api/mcp`, the server listed in the official MCP registry as `io.github.numbers-sg/data`, so the LangChain tools and the MCP server always agree. Set `NUMBERS_SG_ENDPOINT` to point them elsewhere.
 - **Not financial advice.** General information from official sources.
+
+## Listed by LangChain
+
+Listed in LangChain's own integration docs (since 4 December 2026): as
+[`NumbersSGToolkit`](https://docs.langchain.com/oss/python/integrations/tools)
+in the Python tools directory, and as a provider in
+[all providers](https://docs.langchain.com/oss/python/integrations/providers/all_providers).
 
 ## Also from Numbers.sg
 
